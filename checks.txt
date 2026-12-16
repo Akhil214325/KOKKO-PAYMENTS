@@ -1,0 +1,22 @@
+SYNTHETIC DATA, FICTITIOUS FIRM: checks on data/complaints.csv
+Python 3.13.18, pandas 3.0.5, numpy 2.5.3
+MD5: 3295b2b753f5ec2d42fd529c3987e0c5
+Rows 50000, columns 13
+
+Anchors: value in data against published value
+  automated share: 65.0% against 65%
+  language support share: 15.0% against 15%
+  accessibility support share: 7.9% against 8%
+
+Impossible values (each should be 0)
+  blank cells: 0
+  duplicate complaint_id: 0
+  dates outside period: 0
+  zero or negative times: 0
+  satisfaction outside 1-5: 0
+
+Smallest group in each grouping shown (privacy rule: at least 3)
+  handling_method x complexity: 3521
+  handling_method x support_need: 1385
+  complexity x human_escalation: 2726
+  handling_method x complexity x workload x support_need: 51

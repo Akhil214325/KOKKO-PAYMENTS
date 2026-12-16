@@ -86,3 +86,20 @@ running were removed. The seed is unchanged.
   randomly (normal).
 - Dates, category, complexity, support need, workload and handling method are
   drawn independently, so there is no planted trend over time.
+
+## Amendment 2 – 16 December 2026 (before any analysis commit)
+
+A small table of fictitious customer comments was added (`make_voices.py` writes
+`data/voices.csv`, 120 rows). `generator.py` and `data/complaints.csv` are unchanged.
+
+How comments are chosen:
+- 60 comments come from automated, unresolved, never-escalated complaints where the
+  customer made contact again and scored 1 or 2: 20 each for standard, language
+  support and accessibility support. These comments are negative.
+- 60 comments come from resolved complaints scored 4 or 5: 30 automated and 30
+  human. These comments are positive.
+- Wording comes from a short list of templates, so lines repeat. Comment counts are
+  chosen by design and must not be read as a survey.
+
+Deliberate gap: customers whose complaint was unresolved and who never made contact
+again have no comments. Their silence is the voice this record does not contain.
