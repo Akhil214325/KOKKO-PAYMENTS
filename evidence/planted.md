@@ -55,3 +55,34 @@ The dataset is designed for educational analysis. Its relationships are artifici
 ## Important distinction
 
 Findings that directly reproduce these generator rules must be labelled as planted. Any proposed emergent finding must be investigated carefully and must not simply repeat a rule deliberately introduced by the generator.
+## Amendment 1 – 16 December 2026 (before any analysis commit)
+
+Firm renamed from FinFlow Payments to KOKKO (fictitious), because a real
+FinTech product uses the name FinFlow. Language-support share changed from 17%
+to 15% to match a published anchor. Code fences that stopped generator.py
+running were removed. The seed is unchanged.
+
+### Size of each rule (percentage points on an 82% base chance of resolution)
+- Rule 2: medium complexity -10, high complexity -22. Reasoning: harder cases
+  need more judgement.
+- Rule 3: human handling +8. Reasoning: people can ask follow-up questions.
+- Rule 4: high workload -10. Reasoning: less time and attention per case.
+- Rule 5: automated and high complexity, a further -12. Reasoning: automation
+  copes poorly with unusual cases.
+- Rule 6: suspected fraud -8, account access -5. Reasoning: both need checks.
+- Rule 7: language or accessibility support need -5. Reasoning: standard
+  service does not fit every customer.
+- Rule 8: repeat contact 65% if unresolved, 12% if resolved.
+- Rule 9: typical (median) first response about 4.5 minutes automated, 20 human.
+- Rule 10: satisfaction averages about 4.0 if resolved, 2.2 if unresolved,
+  before rounding and limiting to 1-5.
+
+### Mechanism missing from the original list
+- Rule 12: unresolved complaints take longer: median recorded time about 33
+  hours, against about 7.4 hours for resolved complaints.
+
+### Realism
+- Response and resolution times vary randomly (lognormal); satisfaction varies
+  randomly (normal).
+- Dates, category, complexity, support need, workload and handling method are
+  drawn independently, so there is no planted trend over time.
