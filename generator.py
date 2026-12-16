@@ -1,17 +1,29 @@
-```python
 """
-FinFlow Payments - Synthetic Complaint Dataset
+Synthetic Complaint Dataset for a FICTITIOUS payments firm (see world.md)
 Creates 50,000 fictional complaint records.
 Random seed: 20261207
 
 All records are synthetic. They do not represent real customers.
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 
 SEED = 20261207
 N = 50000
+
+# Published real-world figures that set three base rates (sources in the data card)
+ANCHORS = {
+    # Klarna press release, 27 Feb 2024: AI assistant handled two-thirds of chats
+    "automated_share": 0.65,
+    # CSO Census 2022 / NISRA joint publication: 15% of people aged 3+ used a
+    # language other than English or Irish at home
+    "language_support_share": 0.15,
+    # CSO Census 2022 Profile 4: 8% had a long-lasting condition to a great extent
+    "accessibility_support_share": 0.08,
+}
 
 rng = np.random.default_rng(SEED)
 
@@ -41,7 +53,11 @@ complexity = rng.choice(
 support_need = rng.choice(
     ["Standard", "Language support", "Accessibility support"],
     size=N,
-    p=[0.75, 0.17, 0.08]
+    p=[
+        1 - ANCHORS["language_support_share"] - ANCHORS["accessibility_support_share"],
+        ANCHORS["language_support_share"],
+        ANCHORS["accessibility_support_share"],
+    ]
 )
 
 # Workload experienced by the operations team
@@ -55,7 +71,7 @@ workload = rng.choice(
 handling = rng.choice(
     ["Automated", "Human"],
     size=N,
-    p=[0.65, 0.35]
+    p=[ANCHORS["automated_share"], 1 - ANCHORS["automated_share"]]
 )
 
 # Generate dates
@@ -173,12 +189,13 @@ df = pd.DataFrame({
 })
 
 # Save reproducible CSV
-df.to_csv("finflow_complaints.csv", index=False)
+os.makedirs("data", exist_ok=True)
+df.to_csv("data/complaints.csv", index=False, lineterminator="\n")
 
 print("Synthetic dataset created successfully.")
 print("Number of records:", len(df))
 print("Number of columns:", len(df.columns))
-print("Dataset saved as finflow_complaints.csv")
+print("Dataset saved as data/complaints.csv")
+print("Seed:", SEED)
 print("\nResolution summary:")
 print(df.groupby("handling_method")["resolved"].mean())
-```
