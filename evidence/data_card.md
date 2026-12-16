@@ -1,22 +1,22 @@
-# FinFlow Payments – Synthetic Dataset Data Card
+# KOKKO – Synthetic Dataset Data Card
 
 ## 1. Dataset overview
 
-**Company:** FinFlow Payments 
+**Company:** KOKKO 
 **Dataset:** Customer complaint records  
 **Number of records:** 50,000  
 **Period:** 1 January 2025 – 30 November 2026  
 **Random seed:** 20261207  
-**Format:** CSV  
+**File:** data/complaints.csv  
 **Generator:** Python using NumPy and pandas  
 
-This dataset is entirely synthetic. It does not contain real customer information and does not represent actual FinFlow Payments performance.
+This dataset is entirely synthetic. It does not contain real customer information and does not represent actual KOKKO performance.
 
 ## 2. Purpose
 
 The dataset was created to examine how complaint complexity, automated handling, human support, workload and customer support needs relate to complaint resolution.
 
-The central decision question is whether FinFlow should introduce earlier human escalation for certain unresolved complaints.
+The central decision question is whether KOKKO should send every unresolved automated complaint to a person, instead of only high-complexity ones.
 
 ## 3. Dataset fields
 
@@ -47,35 +47,37 @@ The script uses:
 - Randomised complaint categories, complexity, support needs and workload.
 - Artificial resolution probabilities and response times.
 
-The deliberate relationships are documented in `planted.md`.
+The deliberate relationships are documented in `planted.md`, including the size of each effect.
 
-## 5. Real-world research anchors
+## 5. Anchors
 
-The following published sources provide background context. They are not sources for the synthetic records.
+Each published figure below sets a base rate in the `ANCHORS` dictionary in `generator.py`.
 
-**Anchor 1 – Consumer complaints**
+| Anchor | Value used | In the data | Source | Date read |
+|---|---|---|---|---|
+| Complaints handled by automation | 65% (published: two-thirds of chats) | 65.0% | Klarna press release, 27 February 2024: https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/ | [DATE READ] |
+| Customers needing language support | 15% | 15.0% | CSO and NISRA, joint census publication 2021-2022, language section: https://www.cso.ie/en/releasesandpublications/ep/p-cpini/irelandandnorthernireland-ajointcensuspublication2021-2022/ethnicityplaceofbirthlanguageandreligion | [DATE READ] |
+| Customers needing accessibility support | 8% | 7.9% | CSO, Census 2022 Profile 4, Key Findings: https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/keyfindings | [DATE READ] |
 
-The US Consumer Financial Protection Bureau's 2025 Consumer Response Annual Report recorded approximately 6.64 million complaints received during 2025. This demonstrates the scale of consumer complaint reporting in the United States.
+These are stand-ins, not exact matches. Klarna's figure is for customer service chats, not complaints. The census figures count people who use another language at home, or who have a long-lasting condition to a great extent; not all of them need support from a payments firm.
 
-Source: CFPB, 2025 Consumer Response Annual Report (2026).
+## 6. Base mixes
 
-**Anchor 2 – Payment fraud**
+These are design choices, except where an anchor is named.
 
-The European Banking Authority and European Central Bank reported €4.2 billion in payment fraud across the European Economic Area in 2024, a 17% increase compared with 2023.
+| Field | Mix |
+|---|---|
+| complaint_category | Payment delay 25%, Refund problem 22%, Card declined 18%, Suspected fraud 17%, Account access 18% |
+| complexity | Low 40%, Medium 40%, High 20% |
+| workload | Low 20%, Normal 55%, High 25% |
+| handling_method | Automated 65% (anchor), Human 35% |
+| support_need | Standard 77%, Language support 15% (anchor), Accessibility support 8% (anchor) |
+| complaint_date | Spread evenly across the period |
 
-Source: EBA and ECB, 2025 Report on Payment Fraud.
+## 7. Limitations
 
-**Anchor 3 – Consumer finance complaints**
-
-The OECD Consumer Finance Risk Monitor 2026 reported that complaints received by supervisory authorities increased in 70% of jurisdictions between 2024 and 2025.
-
-Source: OECD, Consumer Finance Risk Monitor 2026.
-
-These sources provide context only. Their figures must not be treated as FinFlow data or directly compared with the synthetic dataset.
-
-## 6. Limitations
-
-- FinFlow Payments is fictional.
+- KOKKO is fictitious and has no connection to any real company with the same or a similar name.
+- No outcome is recorded after escalation, so the data cannot show whether escalating fixes a complaint.
 - All customer records and outcomes are artificially generated.
 - The generator deliberately introduces relationships between variables.
 - The dataset cannot establish real-world causation.
@@ -83,10 +85,10 @@ These sources provide context only. Their figures must not be treated as FinFlow
 - The data cannot establish the true cost of human support or automation.
 - Findings must be described as synthetic evidence.
 
-## 7. Reproducibility
+## 8. Reproducibility
 
 The dataset can be regenerated by running `generator.py` with Python, NumPy and pandas installed.
 
 The random seed is fixed at 20261207.
 
-The Python, NumPy and pandas versions used must be recorded when the generator is run.
+Versions used: Python [VERSION], pandas [VERSION], NumPy [VERSION] (copied from `checks.txt`).
