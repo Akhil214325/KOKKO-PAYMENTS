@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOKKO decision view: who never reaches a person?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="banner">Synthetic data. KOKKO is fictitious and has no connection to any real company with the same or a similar name.</p>
+<header>
+  <nav><a href="index.html">KOKKO</a><a href="#hidden">Hidden figure</a><a href="#choice">The choice</a><a href="#concern">Raise a concern</a></nav>
+  <p class="who">Decision view for the Head of Customer Operations</p>
+  <h1>Should every unresolved automated complaint go to a person?</h1>
+  <p class="lead" id="answer">Loading the stored summary…</p>
+</header>
+<main>
+  <section id="hidden">
+    <h2>The figure the dashboard leaves out</h2>
+    <p>The dashboard shows reply speed and the number of complaints escalated. It does not show who was left with no answer and no person.</p>
+    <div class="pair">
+      <div class="big"><strong id="hf">–</strong><span id="hfText"></span></div>
+      <div>
+        <p class="small">Share of automated complaints left unresolved with no person, by customer need</p>
+        <div id="needBars"></div>
+      </div>
+    </div>
+    <p class="src" id="hfSrc"></p>
+  </section>
+
+  <section id="choice">
+    <h2>What the change would send to people</h2>
+    <fieldset class="seg"><legend>Show</legend>
+      <label><input type="radio" name="opt" value="now" checked> Today's rule</label>
+      <label><input type="radio" name="opt" value="p1"> Phase 1</label>
+      <label><input type="radio" name="opt" value="all"> Everyone</label>
+    </fieldset>
+    <div id="optOut" class="opt" aria-live="polite"></div>
+    <p class="src" id="optSrc"></p>
+    <p class="note">This is arithmetic on past cases. It assumes the same number and mix of complaints. A person makes the final decision.</p>
+  </section>
+
+  <section>
+    <h2>Why "escalated cases do badly" is misleading</h2>
+    <div id="escBars"></div>
+    <p id="escText"></p>
+    <p class="src" id="escSrc"></p>
+  </section>
+
+  <section>
+    <h2>Every number and its source</h2>
+    <div id="all"></div>
+  </section>
+
+  <section>
+    <h2>What this data cannot tell you</h2>
+    <ul id="cannot"></ul>
+  </section>
+
+  <section id="concern">
+    <h2 id="cTitle">Raise a concern</h2>
+    <fieldset class="seg"><legend>Language</legend>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="pl"> Polski</label>
+      <label><input type="radio" name="lang" value="ro"> Română</label>
+    </fieldset>
+    <p id="cIntro"></p>
+    <form id="cForm">
+      <label for="cWhat" id="lWhat"></label>
+      <select id="cWhat"></select>
+      <label for="cHow" id="lHow"></label>
+      <select id="cHow"></select>
+      <label for="cText" id="lText"></label>
+      <textarea id="cText" rows="4" maxlength="600" required></textarea>
+      <p class="small" id="cPriv"></p>
+      <button type="submit" id="cSend"></button>
+    </form>
+    <p id="cMsg" role="status"></p>
+    <h3 id="cMine"></h3>
+    <div id="cList"></div>
+    <p class="note">Simulation: concerns are stored only in this browser and are not sent to anyone. The Polish and Romanian text was written with AI and has not been checked by a native speaker.</p>
+    <details>
+      <summary>Who would see a concern</summary>
+      <p>You see it, with its reference. The complaints team lead sees your words and how you want to be contacted, because someone has to act on it. Managers see only how many concerns were raised, and only once there are three or more.</p>
+      <p><strong>Manager's view of this browser:</strong> <span id="mgr"></span></p>
+    </details>
+  </section>
+</main>
+<footer><p>Figures come from <a href="summary.json">summary.json</a>, computed by analysis.py from data/complaints.csv (<span id="rows"></span> synthetic rows, <span id="period"></span>).</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

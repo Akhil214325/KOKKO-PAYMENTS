@@ -1,0 +1,5 @@
+Rows read: 50000
+Check 1. Hidden figure: 7581 of 11362 = 66.7%
+Check 2. Same figure in 2025: 4037 of 5982 = 67.5%
+Check 2. Same figure in 2026: 3544 of 5380 = 65.9%
+Check 3. Human resolved rate is higher in 45 of 45 complexity x workload x category groups

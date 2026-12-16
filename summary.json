@@ -1,0 +1,130 @@
+{
+  "label": "Synthetic data. KOKKO is fictitious.",
+  "firm": "KOKKO",
+  "file": "data/complaints.csv",
+  "rows": 50000,
+  "period": [
+    "2025-01-01",
+    "2026-11-30"
+  ],
+  "decision": "Should every unresolved automated complaint go to a person, instead of only high-complexity ones?",
+  "findings": [
+    {
+      "id": "F1",
+      "question": "Is automation faster, and does it resolve as many complaints?",
+      "values": {
+        "automated_median_first_response_minutes": 4.5,
+        "human_median_first_response_minutes": 20.0,
+        "automated_resolved_pct": 65.1,
+        "human_resolved_pct": 75.7
+      },
+      "file": "data/complaints.csv",
+      "filter": "split by handling_method",
+      "evidence_label": "observed (synthetic)",
+      "type": "planted (rules 3, 9)"
+    },
+    {
+      "id": "F2",
+      "question": "Does the overall gap hide a worse one?",
+      "values": {
+        "overall_gap_points": 10.6,
+        "low_gap_points": 8.4,
+        "medium_gap_points": 7.9,
+        "high_gap_points": 20.3
+      },
+      "file": "data/complaints.csv",
+      "filter": "human minus automated resolved rate, within each complexity",
+      "evidence_label": "observed (synthetic)",
+      "type": "planted (rules 2, 3, 5)"
+    },
+    {
+      "id": "F3",
+      "question": "How many failed automated complaints never reach a person?",
+      "values": {
+        "complaints": 7581,
+        "unresolved_automated": 11362,
+        "pct_of_unresolved_automated": 66.7,
+        "repeat_contact_pct": 66.3,
+        "never_contacted_again": 2555
+      },
+      "file": "data/complaints.csv",
+      "filter": "handling_method = Automated, resolved = False, human_escalation = No",
+      "evidence_label": "observed (synthetic)",
+      "type": "planted (rule 11)"
+    },
+    {
+      "id": "F4",
+      "question": "Who is left without a person most often?",
+      "values": {
+        "Standard": {
+          "complaints": 5602,
+          "automated_complaints": 25107,
+          "pct_of_automated": 22.3
+        },
+        "Language support": {
+          "complaints": 1291,
+          "automated_complaints": 4845,
+          "pct_of_automated": 26.6
+        },
+        "Accessibility support": {
+          "complaints": 688,
+          "automated_complaints": 2569,
+          "pct_of_automated": 26.8
+        }
+      },
+      "file": "data/complaints.csv",
+      "filter": "handling_method = Automated, resolved = False, human_escalation = No; divided by all Automated complaints, by support_need",
+      "evidence_label": "observed (synthetic)",
+      "type": "emergent, weak kind (rules 7 and 11 together)"
+    },
+    {
+      "id": "F5",
+      "question": "Does escalation make outcomes worse?",
+      "values": {
+        "escalated_resolved_pct": 62.2,
+        "not_escalated_resolved_pct": 73.6,
+        "human_handled_resolved_pct": 75.7,
+        "escalated_after_automation_failed": 3781
+      },
+      "file": "data/complaints.csv",
+      "filter": "split by human_escalation; then human_escalation = Yes split by handling_method",
+      "evidence_label": "observed (synthetic)",
+      "type": "emergent (rules 3 and 11 together)"
+    },
+    {
+      "id": "F6",
+      "question": "Is there a small group with much worse outcomes?",
+      "values": {
+        "complaints": 117,
+        "resolved": 32,
+        "resolved_pct": 27.4,
+        "all_complaints_resolved_pct": 68.8
+      },
+      "file": "data/complaints.csv",
+      "filter": "Automated, complexity = High, workload = High, support_need = Accessibility support",
+      "evidence_label": "observed (synthetic)",
+      "type": "planted (rules 2, 4, 5, 7); visible only at scale"
+    },
+    {
+      "id": "F7",
+      "question": "How much extra work would the change send to people?",
+      "values": {
+        "cases_people_handle_now": 21260,
+        "extra_cases": 7581,
+        "extra_pct": 35.7,
+        "extra_cases_per_day": 10.8,
+        "phase_1_cases": 1979,
+        "phase_1_extra_pct": 9.3
+      },
+      "file": "data/complaints.csv",
+      "filter": "human_escalation = Yes, against Automated + resolved = False + human_escalation = No; phase 1 is the second group with support_need not Standard",
+      "evidence_label": "inferred",
+      "type": "inferred from F3 (arithmetic, not a pattern)"
+    }
+  ],
+  "cannot_tell": [
+    "Whether escalating a failed automated complaint then fixes it: no outcome is recorded after escalation.",
+    "Whether staff performance targets cause poor resolution: there is no target or staff column.",
+    "What real customers would do: this shows only what the generator's rules produce."
+  ]
+}

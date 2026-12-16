@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOKKO: if automation can't fix it, a person should</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="banner">Synthetic data. KOKKO is fictitious and has no connection to any real company with the same or a similar name.</p>
+<header>
+  <nav><a href="index.html">KOKKO</a><a href="app.html">Decision view</a><a href="app.html#concern">Raise a concern</a></nav>
+  <p class="who">For KOKKO customers</p>
+  <h1>If automation can't fix it, a person should</h1>
+  <p class="lead">We are proposing that every complaint our automated service leaves unresolved goes to a person. Today, only the most complex ones do. This is a proposal and has not started.</p>
+  <p class="cta"><a class="btn" href="app.html#concern">Raise a concern</a> <a href="app.html">See the evidence</a></p>
+</header>
+<main>
+  <section>
+    <h2>What we know today</h2>
+    <div id="claims"><p>Loading the stored summary…</p></div>
+  </section>
+  <section>
+    <h2>Questions about the proposal</h2>
+    <p>Write to <a href="mailto:hello@kokko.example">hello@kokko.example</a>. This is an invented address for a fictitious firm, so messages will not be delivered.</p>
+  </section>
+</main>
+<footer><p>Every number comes from <a href="summary.json">summary.json</a>, computed from synthetic data.</p></footer>
+<script>
+fetch("summary.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(s => {
+  const F = Object.fromEntries(s.findings.map(f => [f.id, f])), n = x => x.toLocaleString("en-IE");
+  const a = F.F1.values, b = F.F3.values, c = F.F4.values;
+  const claims = [
+    [`Our automated service typically replies in ${a.automated_median_first_response_minutes} minutes.`, `The typical (median) first reply from a person takes ${a.human_median_first_response_minutes} minutes.`, F.F1],
+    [`${b.pct_of_unresolved_automated}% of the complaints it could not fix never reached a person.`, `That is ${n(b.complaints)} of ${n(b.unresolved_automated)} unresolved automated complaints.`, F.F3],
+    ["Customers with a language or accessibility need were left without a person more often.", `Language ${c["Language support"].pct_of_automated}%, accessibility ${c["Accessibility support"].pct_of_automated}%, other customers ${c.Standard.pct_of_automated}% of automated complaints.`, F.F4]
+  ];
+  document.getElementById("claims").replaceChildren(...claims.map(([h, p, f]) => {
+    const d = document.createElement("div"); d.className = "claim";
+    [["h3", h], ["p", p], ["p", `Source: ${f.file} (synthetic), ${s.period[0]} to ${s.period[1]}. Filter: ${f.filter}.`]].forEach(([t, x], i) => {
+      const e = document.createElement(t); e.textContent = x; if (i === 2) e.className = "src"; d.append(e);
+    });
+    return d;
+  }));
+}).catch(() => { document.getElementById("claims").textContent = "The stored summary could not be loaded. Open this page from its web address, not as a file on your computer."; });
+</script>
+</body>
+</html>
