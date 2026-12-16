@@ -1,42 +1,57 @@
+# FinFlow Payments – Synthetic Data Design
 
-# FinFlow Payments – Planted Data Patterns
+## Dataset information
 
-Status: Fictitious company and synthetic dataset.
-Random seed: 20261207
-Target rows: 50000
+- Company: FinFlow Payments 
+- Dataset: Synthetic customer complaint records
+- Number of records: 50,000
+- Random seed: 20261207
+- Period: 1 January 2025 – 30 November 2026
+- Purpose: Examine complaint resolution, automation, workload and access to human support.
 
-## Designed mechanisms
+All records are artificially generated. They do not represent real customers or actual company performance.
 
-1. Complaints will involve different payment problems,
-   including payment delays, refunds, card declines,
-   suspected fraud and account access.
+## Deliberately introduced patterns
 
-2. Some complaints will be handled through automation,
-   while others will receive human intervention.
+### 1. Complaint categories
+Five complaint categories are generated: payment delays, refund problems, declined cards, suspected fraud and account access.
 
-3. Customers requiring language or accessibility
-   support will have different support requirements.
+### 2. Complaint complexity
+Complaints are assigned low, medium or high complexity. The resolution probability decreases as complexity increases.
 
-4. Employee workload will vary between low, medium
-   and high periods.
+### 3. Handling method
+Complaints are assigned automated or human handling. The generator gives human-handled complaints a higher initial resolution probability.
 
-5. Performance targets will emphasise quick first
-   responses, which may not always indicate successful
-   final resolution.
+### 4. Workload
+Complaints are assigned low, normal or high workload. High workload reduces the resolution probability.
 
-6. Repeat customer contact will be recorded separately
-   from initial complaint resolution.
+### 5. Automation and complexity interaction
+Automated handling combined with high complexity receives an additional reduction in resolution probability.
 
-7. Complaint outcomes will vary according to issue
-   type, workload, support requirements and handling
-   method.
+### 6. Complaint category effects
+Suspected fraud and account-access complaints receive additional reductions in resolution probability.
 
-## Research anchors
+### 7. Customer support needs
+Customers are assigned standard, language-support or accessibility-support needs. Non-standard support needs receive an additional reduction in resolution probability.
 
-- CFPB Consumer Response Annual Report 2025.
-- EBA and ECB Joint Payment Fraud Report 2025.
-- OECD Consumer Finance Risk Monitor 2026.
+### 8. Repeat contact
+Unresolved complaints have a higher probability of repeat contact than resolved complaints.
 
-All records are synthetic and generated for
-academic analysis. They do not represent real
-customers or employees.
+### 9. Response times
+Automated complaints generally receive shorter first-response times than human-handled complaints.
+
+### 10. Customer satisfaction
+Resolved complaints generally receive higher satisfaction scores than unresolved complaints.
+
+### 11. Human escalation
+Human-handled complaints are recorded as escalated. Unresolved, high-complexity automated complaints are also marked for escalation.
+
+## Randomness and limitations
+
+The generator uses NumPy's random number generator with a fixed seed of 20261207. Random variation is used for complaint characteristics, resolution outcomes, response times, repeat contacts and satisfaction scores.
+
+The dataset is designed for educational analysis. Its relationships are artificial and must not be presented as evidence about real payment companies or customers.
+
+## Important distinction
+
+Findings that directly reproduce these generator rules must be labelled as planted. Any proposed emergent finding must be investigated carefully and must not simply repeat a rule deliberately introduced by the generator.
