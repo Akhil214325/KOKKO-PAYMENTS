@@ -63,9 +63,9 @@ Each published figure below sets a base rate in the `ANCHORS` dictionary in `gen
 
 | Anchor | Value used | In the data | Source | Date read |
 |---|---|---|---|---|
-| Complaints handled by automation | 65% (published: two-thirds of chats) | 65.0% | Klarna press release, 27 February 2024: https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/ | [DATE READ] |
-| Customers needing language support | 15% | 15.0% | CSO and NISRA, joint census publication 2021-2022, language section: https://www.cso.ie/en/releasesandpublications/ep/p-cpini/irelandandnorthernireland-ajointcensuspublication2021-2022/ethnicityplaceofbirthlanguageandreligion | [DATE READ] |
-| Customers needing accessibility support | 8% | 7.9% | CSO, Census 2022 Profile 4, Key Findings: https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/keyfindings | [DATE READ] |
+| Complaints handled by automation | 65% (published: two-thirds of chats) | 65.0% | Klarna press release, 27 February 2024: https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/ | 17 December 2026 |
+| Customers needing language support | 15% | 15.0% | CSO and NISRA, joint census publication 2021-2022, language section: https://www.cso.ie/en/releasesandpublications/ep/p-cpini/irelandandnorthernireland-ajointcensuspublication2021-2022/ethnicityplaceofbirthlanguageandreligion | 17 December 2026 |
+| Customers needing accessibility support | 8% | 7.9% | CSO, Census 2022 Profile 4, Key Findings: https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/keyfindings | 17 December 2026 |
 
 These are stand-ins, not exact matches. Klarna's figure is for customer service chats, not complaints. The census figures count people who use another language at home, or who have a long-lasting condition to a great extent; not all of them need support from a payments firm.
 

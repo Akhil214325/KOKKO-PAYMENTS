@@ -40,7 +40,7 @@ Every finding uses `data/complaints.csv`. The code is `analysis.py` and the stor
 | 1. Hidden figure recounted | `independent_check.py`: raw rows, no pandas, no generator settings | 7,581 of 11,362: matches |
 | 2. Same figure by year | Same script, 2025 and 2026 separately | 67.5% and 65.9%: stable |
 | 3. Is the human advantage an effect of case mix? | Same script, within 45 groups of complexity, workload and category | Human higher in 45 of 45 |
-| 4. **Independent, by hand** | Spreadsheet filter on 3 March 2025 | All rows: [YOUR COUNT]. Automated: [YOUR COUNT]. Automated, unresolved, not escalated: [YOUR COUNT]. Code gives: [CODE COUNT] |
+| 4. **Independent, by hand** | Spreadsheet filter on 3 March 2025 | All rows: 77. Automated: 48. Automated, unresolved, not escalated: 11. Code gives: 77, 48 and 11 |
 | Extra: anchors | `check_world.py` | 65.0% against 65%; 15.0% against 15%; 7.9% against 8% |
 
 ## What the data cannot tell us
